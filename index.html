@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 KBL 신인드래프트 시뮬레이터 테스트 버전</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    :root{
+      --bg:#070910;--panel:#101827;--panel2:#172033;--panel3:#0d1421;--line:rgba(255,255,255,.12);
+      --text:#f8fafc;--muted:#a8b3c5;--muted2:#748197;--red:#d71920;--red2:#9f1118;
+      --gold:#f2b84b;--blue:#60a5fa;--green:#22c55e;--purple:#b794f4;--shadow:0 22px 70px rgba(0,0,0,.38);
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;background:radial-gradient(circle at 10% 0%,rgba(215,25,32,.30),transparent 28rem),radial-gradient(circle at 88% 6%,rgba(242,184,75,.16),transparent 28rem),radial-gradient(circle at 50% 100%,rgba(96,165,250,.11),transparent 31rem),linear-gradient(135deg,#070910,#101827 55%,#070910)}
+    .app{width:min(1240px,calc(100% - 28px));margin:0 auto;padding:30px 0 56px}header{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin-bottom:18px}.eyebrow{color:var(--gold);font-weight:950;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}h1{margin:0;font-size:clamp(35px,6vw,72px);line-height:.94;letter-spacing:-.075em}.version{margin-top:12px;width:max-content;color:var(--gold);border:1px solid rgba(242,184,75,.42);background:rgba(242,184,75,.08);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:950}.label{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(242,184,75,.45);color:var(--gold);background:rgba(242,184,75,.08);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:950;white-space:nowrap}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.tab{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055);color:var(--text);border-radius:999px;padding:11px 15px;font-size:13px;font-weight:950;cursor:pointer}.tab.active{background:rgba(215,25,32,.32);border-color:rgba(215,25,32,.55)}.section{display:none}.section.active{display:block}.panel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02)),var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.grid{display:grid;grid-template-columns:1.18fr .82fr;gap:18px;align-items:start}.draftGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}.panelHead{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line)}.panelTitle{font-size:20px;font-weight:1000;letter-spacing:-.04em}.panelNote{color:var(--muted);font-size:12px;line-height:1.45;text-align:right}.controls{display:flex;flex-wrap:wrap;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}button,select,input{font-family:inherit}button{appearance:none;border:0;border-radius:15px;padding:13px 16px;background:#31394a;color:#fff;font-size:14px;font-weight:950;letter-spacing:-.02em;cursor:pointer;transition:transform .08s ease,filter .15s ease,opacity .15s ease}button.primary{background:linear-gradient(135deg,var(--red),var(--red2))}button.gold{background:#9a6d16}button.green{background:#14763d}button.blue{background:#1e5b9d}button.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10)}button.small{border-radius:12px;padding:9px 11px;font-size:12px}button:hover{transform:translateY(-1px);filter:brightness(1.06)}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:not-allowed;transform:none;filter:none}.board{display:grid;gap:10px;padding:18px 20px 20px}.pick{display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:12px;min-height:68px;padding:13px 14px;background:var(--panel2);border:1px solid rgba(255,255,255,.08);border-radius:17px}.pick.revealed{border-color:rgba(242,184,75,.38);background:linear-gradient(90deg,rgba(215,25,32,.16),rgba(255,255,255,.035)),var(--panel2)}.pick.fixed{border-color:rgba(96,165,250,.35);background:linear-gradient(90deg,rgba(96,165,250,.13),rgba(255,255,255,.035)),var(--panel2)}.rank{color:var(--gold);font-size:30px;font-weight:1000;letter-spacing:-.07em;line-height:1}.teamName{font-size:20px;font-weight:1000;letter-spacing:-.045em}.meta{margin-top:4px;color:var(--muted);font-size:12px;line-height:1.35}.badge,.pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:7px 9px;font-size:12px;font-weight:900;white-space:nowrap}.badge.gold{color:#ffd088;border-color:rgba(242,184,75,.46)}.badge.blue{color:#a9ccff;border-color:rgba(96,165,250,.42)}.badge.green{color:#9af2c0;border-color:rgba(34,197,94,.45)}.status{color:var(--muted);font-size:13px;line-height:1.55;min-height:44px;padding:0 20px 18px}.sideStack{display:grid;gap:14px;padding:18px 20px 20px}.ruleBox{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}.ruleTitle,summary{color:var(--gold);font-size:14px;font-weight:950;cursor:pointer}.detailsBody{margin-top:12px;display:grid;gap:14px}table{width:100%;border-collapse:collapse}th,td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;text-align:left;vertical-align:top}th{color:#dbe7f8;font-weight:950;background:rgba(255,255,255,.045)}td{color:var(--muted)}tr:last-child td{border-bottom:0}.log{max-height:270px;overflow:auto;display:grid;gap:8px}.log p{margin:0;color:var(--muted);font-size:13px;line-height:1.45;padding:9px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}.lotteryOverview{display:none;padding:0 20px 20px}.lotteryOverview.show{display:block}.overviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.overviewItem{display:grid;grid-template-columns:42px 1fr;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid rgba(255,255,255,.08)}.overviewItem b{color:var(--gold)}
+    .draftBoard{display:grid;gap:10px;padding:18px 20px 20px}.draftPick{display:grid;grid-template-columns:72px 1fr 1.1fr auto;align-items:center;gap:12px;padding:12px 14px;background:var(--panel2);border:1px solid rgba(255,255,255,.085);border-radius:17px;min-height:70px}.draftPick.filled{border-color:rgba(34,197,94,.34);background:linear-gradient(90deg,rgba(34,197,94,.10),rgba(255,255,255,.035)),var(--panel2)}.roundNo{color:var(--gold);font-weight:1000;font-size:18px;letter-spacing:-.05em}.overallNo{color:var(--muted);font-size:12px;margin-top:3px}.draftSelect{width:100%;border:1px solid rgba(255,255,255,.12);background:#0e1420;color:var(--text);border-radius:13px;padding:11px 12px;font-size:14px;font-weight:850;outline:none}.playerMini{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.35}.filters{display:grid;grid-template-columns:1fr 132px 132px;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}.filterInput,.filterSelect{width:100%;border:1px solid rgba(255,255,255,.12);background:#0e1420;color:var(--text);border-radius:13px;padding:12px 13px;font-size:14px;outline:none}.playerList{display:grid;gap:8px;max-height:760px;overflow:auto;padding:18px 20px 20px}.playerCard{display:grid;grid-template-columns:48px 1fr auto;gap:11px;align-items:start;padding:12px;border-radius:16px;background:var(--panel2);border:1px solid rgba(255,255,255,.08)}.playerCard.drafted{opacity:.43}.playerRank{color:var(--gold);font-weight:1000}.playerName{font-size:17px;font-weight:1000}.note{color:var(--muted);font-size:12px;line-height:1.42;margin-top:6px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tiny{font-size:11px;color:var(--muted2)}.teamPanel{display:grid;gap:10px;padding:18px 20px 20px}.teamCard{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:16px;padding:13px}.teamCard h3{margin:0 0 8px;font-size:17px;letter-spacing:-.04em}.depthLine{font-size:12px;color:var(--muted);line-height:1.55}.depthLine strong{color:#e5eefb}.needLine{margin-top:8px;color:#ffd088;font-size:12px;font-weight:900}.draftBadge{display:inline-flex;margin-left:5px;align-items:center;border:1px solid rgba(242,184,75,.55);background:rgba(242,184,75,.12);color:#ffd088;border-radius:999px;padding:2px 6px;font-size:10px;font-weight:1000;vertical-align:middle}.draftAdded{display:inline-flex;align-items:center;gap:5px;margin:2px 0;padding:4px 7px;border:1px solid rgba(242,184,75,.58);background:rgba(242,184,75,.11);color:#fff;border-radius:999px;font-weight:1000}.autoNotice{margin:0 20px 18px;padding:13px 15px;border:1px solid rgba(96,165,250,.28);background:linear-gradient(90deg,rgba(96,165,250,.13),rgba(255,255,255,.035));border-radius:16px;color:#dcecff;font-size:13px;font-weight:900;line-height:1.45}.rosterPreview{color:var(--muted);font-size:12px;line-height:1.42;margin-top:4px}.rosterPreview strong{color:#dbe7f8}.depthCta{display:flex;justify-content:center;margin:0 0 16px}.depthButton{font-size:15px;padding:14px 22px;border-radius:18px;background:linear-gradient(135deg,#159447,#0f6f38);box-shadow:0 10px 30px rgba(20,118,61,.28)}
+    .resultCard{width:min(940px,100%);margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.022)),var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px}.resultTitle{text-align:center;font-size:28px;font-weight:1000;letter-spacing:-.06em;margin-bottom:16px}.roundGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.roundBox{border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;background:rgba(0,0,0,.13)}.roundHead{padding:10px 12px;background:rgba(215,25,32,.25);font-weight:1000;text-align:center}.resultRow{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid rgba(255,255,255,.07);min-height:38px}.resultRow .no{color:var(--gold);font-weight:1000}.resultRow .txt{font-size:13px;font-weight:900;letter-spacing:-.025em}.resultActions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}.depthOutput{display:none;margin-top:18px}.depthOutput.show{display:block}.depthGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.copyBox{width:100%;min-height:150px;resize:vertical;border:1px solid rgba(255,255,255,.10);background:#0e121b;color:var(--text);border-radius:16px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(8,11,18,.92);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:12px 16px;font-size:13px;font-weight:900;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:99}.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}@media (max-width:1050px){.grid,.draftGrid{grid-template-columns:1fr}header{grid-template-columns:1fr;align-items:start}.label{width:fit-content}.draftPick{grid-template-columns:70px 1fr}.draftPick .selectWrap{grid-column:1/-1}.draftPick button{width:fit-content}}@media (max-width:720px){.app{width:min(100% - 20px,1240px);padding-top:18px}.controls{display:grid;grid-template-columns:1fr}.panelHead{align-items:flex-start;flex-direction:column}.panelNote{text-align:left}.pick{grid-template-columns:62px 1fr}.pick .badge{grid-column:2;width:fit-content}.filters{grid-template-columns:1fr}.playerCard{grid-template-columns:42px 1fr}.playerCard .pill{grid-column:2;width:fit-content}.teamName{font-size:18px}.rank{font-size:27px}.roundGrid{grid-template-columns:1fr 1fr;gap:8px}.resultCard{padding:14px}.resultRow{grid-template-columns:28px 1fr;padding:7px 8px}.resultRow .txt{font-size:12px}.depthGrid{grid-template-columns:1fr}.overviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <div class="eyebrow">KBL DRAFT SIMULATOR</div>
+        <h1>2026 KBL 신인드래프트<br />시뮬레이터</h1>
+        <div class="version">테스트 버전</div>
+      </div>
+      <div class="label">얼리 엔트리 제외</div>
+    </header>
+    <nav class="tabs" aria-label="단계 이동">
+      <button type="button" class="tab active" id="lotteryTab">순위 추첨</button>
+      <button type="button" class="tab" id="draftTab">Draft!</button>
+      <button type="button" class="tab" id="resultTab">지명 결과</button>
+    </nav>
+
+    <section class="section active" id="lotterySection">
+      <section class="grid">
+        <section class="panel">
+          <div class="panelHead"><div class="panelTitle">순위 추첨</div><div class="panelNote">1~4순위 추첨<br />5~8순위 추첨<br />9~10순위 고정</div></div>
+          <div class="controls">
+            <button type="button" id="drawAllBtn" class="primary">순위 추첨 시작</button>
+            <button type="button" id="drawOneBtn">한 순위씩 추첨</button>
+            <button type="button" id="resetLotteryBtn" class="gold">초기화</button>
+            <button type="button" id="toggleLotteryOverviewBtn" class="blue" disabled>순번 한눈에 보기</button>
+            <button type="button" id="goDraftBtn" class="green" disabled>Draft!</button>
+          </div>
+          <div class="board" id="lotteryBoard" aria-live="polite"></div>
+          <div class="lotteryOverview" id="lotteryOverview"><div class="overviewGrid" id="lotteryOverviewGrid"></div></div>
+          <div class="status" id="statusText">추첨 전입니다.</div>
+        </section>
+        <aside class="panel">
+          <div class="panelHead"><div class="panelTitle">정보</div><div class="panelNote">확률표 · 추첨 로그</div></div>
+          <div class="sideStack">
+            <details>
+              <summary>추첨 기준·확률 보기</summary>
+              <div class="detailsBody">
+                <div class="ruleBox"><div class="ruleTitle">1차 추첨: 1~4순위</div><table><thead><tr><th>팀</th><th>구분</th><th>확률</th></tr></thead><tbody id="firstTable"></tbody></table></div>
+                <div class="ruleBox"><div class="ruleTitle">2차 추첨: 5~8순위</div><table><tbody><tr><td>잔여팀 중 정규리그 역순 1번째</td><td>40%</td></tr><tr><td>잔여팀 중 정규리그 역순 2번째</td><td>30%</td></tr><tr><td>잔여팀 중 정규리그 역순 3번째</td><td>20%</td></tr><tr><td>잔여팀 중 정규리그 역순 4번째</td><td>10%</td></tr></tbody></table></div>
+                <div class="ruleBox"><div class="ruleTitle">고정 순번</div><table><tbody><tr><td>고양 소노</td><td>9순위</td></tr><tr><td>부산 KCC</td><td>10순위</td></tr></tbody></table></div>
+              </div>
+            </details>
+            <div class="ruleBox"><div class="ruleTitle">추첨 로그</div><div class="log" id="logList"></div></div>
+          </div>
+        </aside>
+      </section>
+    </section>
+
+    <section class="section" id="draftSection">
+      <section class="draftGrid">
+        <section class="panel">
+          <div class="panelHead"><div class="panelTitle">Draft!</div><div class="panelNote">1라운드 순위 추첨 결과<br />2라운드 역순</div></div>
+          <div class="controls">
+            <button type="button" id="autoPickBtn" class="primary">현재 픽 자동 지명</button>
+            <button type="button" id="autoAllBtn" class="green">남은 픽 전체 자동 지명</button>
+            <button type="button" id="draftSelectedBtn">선택 선수 지명</button>
+            <button type="button" id="undoBtn" class="gold">마지막 지명 취소</button>
+            <button type="button" id="resetDraftBtn" class="ghost">지명 초기화</button>
+            <button type="button" id="goResultBtn" class="blue">지명 결과 보기</button>
+          </div>
+          <div class="autoNotice">자동 지명을 선택하면 각 팀 AI 감독이 현재 전력과 팀 상황에 맞춰 필요한 선수를 자동으로 선택합니다.</div>
+          <div class="board" id="currentPickBox"></div>
+          <div class="filters"><select class="draftSelect" id="playerSelect"></select><select class="filterSelect" id="tierFilter"><option value="">전체 구분</option><option>Top 4</option><option>지명 유력</option><option>그 외</option></select><select class="filterSelect" id="posFilter"><option value="">전체 포지션</option><option value="G">G</option><option value="F">F</option><option value="C">C</option></select></div>
+          <div class="draftBoard" id="draftBoard"></div>
+        </section>
+        <aside class="panel">
+          <div class="panelHead"><div class="panelTitle">선수 풀</div><div class="panelNote">현 대학 4학년 기준</div></div>
+          <div class="filters" style="grid-template-columns:1fr"><input id="searchInput" class="filterInput" placeholder="선수명, 학교, 포지션 검색" /></div>
+          <div class="playerList" id="playerList"></div>
+        </aside>
+      </section>
+    </section>
+
+    <section class="section" id="resultSection">
+      <div class="resultCard">
+        <div class="resultTitle">지명 결과</div>
+        <div class="depthCta"><button id="toggleDepthBtn" class="depthButton">팀별 뎁스 보기</button></div>
+        <div class="roundGrid">
+          <div class="roundBox"><div class="roundHead">1라운드</div><div id="roundOneResult"></div></div>
+          <div class="roundBox"><div class="roundHead">2라운드</div><div id="roundTwoResult"></div></div>
+        </div>
+        <div class="resultActions">
+          <button id="copyDraftBtn" class="ghost">결과 복사</button>
+          <button id="printBtn" class="blue">인쇄/저장</button>
+        </div>
+        <textarea class="copyBox hidden" id="copyBox" readonly></textarea>
+        <div class="depthOutput" id="depthOutput"><div class="resultTitle" style="font-size:22px;margin-top:10px">드래프트 반영 팀별 뎁스</div><div class="depthGrid" id="depthGrid"></div></div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const teams = [
+    {id:'LG',name:'창원 LG',regularRank:1,stage:'4강 PO 탈락',firstWeight:3,best5:['양준석','유기상','정인덕','칼 타마요','아셈 마레이'],bench:['윤원상','최형찬','한상혁','양홍석','장민국','외국인2','박정현'],need:'백업 핸들러',needTags:['핸들러','백업가드','정통 1번','1번']},
+    {id:'JKJ',name:'안양 정관장',regularRank:2,stage:'4강 PO 탈락',firstWeight:3,best5:['변준형','박지훈','박정웅','한승희','존 무니'],bench:['문유현','렌즈 아반도','허일영','표승빈','외국인2','김경원','김종규'],need:'3번 포지션 포워드',needTags:['장신 3번','포워드','3&D','빅포워드','3번']},
+    {id:'DB',name:'원주 DB',regularRank:3,stage:'6강 PO 탈락',firstWeight:7,best5:['이선 알바노','최성원','정효근','강상재','헨리 엘런슨'],bench:['이정현','이용우','정호영','이유진','이윤기','김보배','외국인2'],need:'1,2번 백업가드',needTags:['핸들러','백업가드','1번','2번','가드']},
+    {id:'SK',name:'서울 SK',regularRank:4,stage:'6강 PO 탈락',firstWeight:7,best5:['김낙현','오재현','안영준','오세근','자밀 워니'],bench:['최원혁','안성우','에디 다니엘','알빈 톨렌티노','김형빈','외국인2','최부경'],need:'2번 스코어러 유형',needTags:['스코어링 가드','2번','슈터','가드']},
+    {id:'SONO',name:'고양 소노',regularRank:5,stage:'PO 준우승',firstWeight:0,fixedPick:9,best5:['이정현','최승욱','케빈 켐바오','강지훈','스카티 제임스'],bench:['이재도','김진유','소준혁','임동섭','이근준','차민석','외국인'],need:'백업 가드',needTags:['백업가드','핸들러','1번','가드']},
+    {id:'KCC',name:'부산 KCC',regularRank:6,stage:'PO 우승',firstWeight:0,fixedPick:10,best5:['허훈','허웅','윤기찬','최준용','숀 롱'],bench:['이호현','최진광','김동현','AQ','김훈','외국인2','장재석'],need:'수비형 선수 아무나',needTags:['수비형 가드','수비형 포워드','3&D','범용성']},
+    {id:'KT',name:'수원 KT',regularRank:7,stage:'PO 미진출',firstWeight:20,best5:['김선형','한희원','문정현','패리스 배스','하윤기'],bench:['강성욱','미구엘 안드레 옥존','전성현','서민수','문성곤','외국인2','이두원'],need:'수비형 1,2번',needTags:['수비형 가드','1번','2번','가드']},
+    {id:'MOBIS',name:'울산 현대모비스',regularRank:8,stage:'PO 미진출',firstWeight:20,best5:['박무빈','서명진','이우석','이승현','게이지 프림'],bench:['김건하','최강민','조한진','신민석','배병준','다리우스 베즐리','이대균'],need:'2번 백업, 혹은 아무나',needTags:['2번','백업가드','범용성','최고가용자원']},
+    {id:'GAS',name:'대구 한국가스공사',regularRank:9,stage:'PO 미진출',firstWeight:20,best5:['샘조세프 벨란겔','정성우','김민규','박준영','케베 알루마'],bench:['양우혁','김국찬','전현우','곽정훈','양재혁','라건아','외국인2','김준일'],need:'2,3번 백업 자원',needTags:['2번','3번','백업자원','3&D','포워드','가드']},
+    {id:'SS',name:'서울 삼성',regularRank:10,stage:'PO 미진출',firstWeight:20,best5:['이대성','이관희','저스틴 구탕','이규태','케렘 칸터'],bench:['한호빈','최성모','신동혁','이근휘','최현민','정성조','외국인1'],need:'모든 포지션',needTags:['전체 포지션','최고가용자원','BPA','핸들러','포워드','가드','센터','3&D']}
+  ];
+  const players = [
+    {id:'lee-dg',rank:1,tier:'Top 4',name:'이동근',school:'고려대',position:'포워드',pos:'F',height:197,range:'1픽',instant:true,note:'포워드부터 빅맨 역할까지 가능. 어느 팀이든 1픽.',tags:['포워드','빅포워드','장신 3번','3번','BPA','최고가용자원']},
+    {id:'lee-jy',rank:2,tier:'Top 4',name:'이주영',school:'연세대',position:'가드',pos:'G',height:189,range:'2픽',instant:true,note:'스코어링 능력이 좋은 핸들러. 1,2번 역할 가능.',tags:['가드','핸들러','스코어링 가드','1번','2번','BPA','최고가용자원']},
+    {id:'yoo-ms',rank:3,tier:'Top 4',name:'유민수',school:'고려대',position:'포워드',pos:'F',height:201,range:'3~4픽',instant:true,note:'장신 3번 가능. 포워드 포화팀이면 4픽.',tags:['포워드','장신 3번','빅포워드','3번','BPA','최고가용자원']},
+    {id:'lee-ch',rank:4,tier:'Top 4',name:'이채형',school:'연세대',position:'가드',pos:'G',height:187,range:'3~4픽',instant:true,note:'4픽 유력. 가드가 필요한 팀이면 3픽.',tags:['가드','핸들러','수비형 가드','1번','2번','백업가드','BPA']},
+    {id:'lee-hs',rank:5,tier:'지명 유력',name:'이해솔',school:'연세대',position:'포워드',pos:'F',height:189,range:'1R 5~7',note:'프로에서는 2번 전향 필요.',tags:['포워드','3&D','슈터','2번','3번','스코어링 가드']},
+    {id:'han-jh',rank:6,tier:'지명 유력',name:'한재혁',school:'동국대',position:'가드',pos:'G',height:181,range:'1R 5~8',note:'피지컬 약점이 있는 정통 1번.',tags:['가드','핸들러','정통 1번','1번','백업가드']},
+    {id:'lee-km',rank:7,tier:'지명 유력',name:'이경민',school:'중앙대',position:'가드',pos:'G',height:183,range:'1R 6~9',note:'한재혁과 비슷한 1번 자원.',tags:['가드','핸들러','정통 1번','1번','백업가드']},
+    {id:'kim-dj',rank:8,tier:'지명 유력',name:'김두진',school:'중앙대',position:'포워드',pos:'F',height:197,range:'1R 7~10',note:'장신 3번 자원.',tags:['포워드','장신 3번','3번','슬래셔','수비형 포워드']},
+    {id:'choi-jh',rank:9,tier:'지명 유력',name:'최준환',school:'상명대',position:'포워드',pos:'F',height:195,range:'1R 8~2R 2',minPick:8,maxPick:12,note:'3&D 3번.',tags:['포워드','3&D','3번','장신 3번','슈터','수비형 포워드']},
+    {id:'gu-ig',rank:10,tier:'지명 유력',name:'구인교',school:'성균관대',position:'포워드',pos:'F',height:195,range:'1R 후반~2R 초반',note:'최준환과 비슷한 3번.',tags:['포워드','3&D','3번','장신 3번','수비형 포워드']},
+    {id:'yoo-jw',rank:11,tier:'지명 유력',name:'유정원',school:'동국대',position:'포워드',pos:'F',height:192,range:'2R 초반',note:'2.5번 유형. 3&D.',tags:['포워드','3&D','2번','3번','슈터']},
+    {id:'hong-sm',rank:12,tier:'지명 유력',name:'홍상민',school:'연세대',position:'센터',pos:'C',height:200,range:'2R 초반',note:'빅맨.',tags:['센터','빅맨','백업자원']},
+    {id:'yoo-hw',rank:13,tier:'지명 유력',name:'유형우',school:'중앙대',position:'가드',pos:'G',height:185,range:'2R 초중반',note:'수비형 가드. 백업 2번.',tags:['가드','수비형 가드','2번','백업가드']},
+    {id:'woo-sh',rank:14,tier:'지명 유력',name:'우성희',school:'동국대',position:'센터',pos:'C',height:200,range:'2R 중반',note:'빅맨.',tags:['센터','빅맨','백업자원']},
+    {id:'kim-th',rank:15,tier:'지명 유력',name:'김태형',school:'성균관대',position:'가드',pos:'G',height:181,range:'2R 중반',note:'득점형 1번.',tags:['가드','스코어링 가드','1번','백업가드']},
+    {id:'won-g',rank:16,tier:'지명 유력',name:'원건',school:'중앙대',position:'가드',pos:'G',height:185,range:'2R 중후반',note:'돌파 좋은 슬래셔형 2번.',tags:['가드','2번','슬래셔','스코어링 가드']},
+    {id:'won-js',rank:17,tier:'지명 유력',name:'원준석',school:'성균관대',position:'포워드',pos:'F',height:195,range:'2R 중후반',note:'3번.',tags:['포워드','3번','장신 3번']},
+    {id:'kim-sw',rank:18,tier:'지명 유력',name:'김서원',school:'경희대',position:'가드',pos:'G',height:185,range:'2R 후반',note:'슛이 없는 1번.',tags:['가드','핸들러','1번','백업가드']},
+    {id:'song-jw',rank:19,tier:'그 외',name:'송정우',school:'상명대',position:'포워드',pos:'F',height:193,range:'후보',note:'포워드 뎁스.',tags:['포워드','3번']},
+    {id:'im-sc',rank:20,tier:'그 외',name:'임성채',school:'경희대',position:'가드',pos:'G',height:185,range:'후보',note:'슈터.',tags:['가드','슈터','2번','스코어링 가드']},
+    {id:'kim-ty',rank:21,tier:'그 외',name:'김태영',school:'단국대',position:'가드',pos:'G',height:182,range:'후보',note:'백업 가드.',tags:['가드','백업가드']},
+    {id:'kim-so',rank:22,tier:'그 외',name:'김수오',school:'경희대',position:'포워드',pos:'F',height:199,range:'후보',note:'빅포워드.',tags:['포워드','빅포워드','장신 3번']},
+    {id:'yeo-cy',rank:23,tier:'그 외',name:'여찬영',school:'건국대',position:'가드',pos:'G',height:181,range:'후보',note:'가드 뎁스.',tags:['가드','백업가드']},
+    {id:'jeon-kh',rank:24,tier:'그 외',name:'전기현',school:'건국대',position:'포워드',pos:'F',height:194,range:'후보',note:'포워드 뎁스.',tags:['포워드','3번']}
+  ];
+  let lotteryOrder = [];
+  let firstPool = teams.filter(t => t.firstWeight > 0).map(t => ({...t}));
+  let currentPick = 1;
+  let logs = [];
+  let draftSlots = [];
+  let selectedPlayerId = '';
+  let depthVisible = false;
+  let lotteryOverviewVisible = false;
+
+  function teamById(id){return teams.find(t=>t.id===id)}
+  function playerById(id){return players.find(p=>p.id===id)}
+  function clone(o){return JSON.parse(JSON.stringify(o))}
+  function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1500)}
+  function setTab(name){['lottery','draft','result'].forEach(key=>{$(key+'Section').classList.toggle('active',key===name);$(key+'Tab').classList.toggle('active',key===name)});window.scrollTo({top:0,behavior:'smooth'})}
+  function weightedPick(list,key){const total=list.reduce((s,x)=>s+(Number(x[key])||0),0);let r=Math.random()*total;for(const item of list){r-=Number(item[key])||0;if(r<=0)return item}return list[list.length-1]}
+  function isLotteryComplete(){return lotteryOrder.length===10}
+  function resetLottery(){lotteryOrder=[];firstPool=teams.filter(t=>t.firstWeight>0).map(t=>({...t}));currentPick=1;logs=[];draftSlots=[];selectedPlayerId='';depthVisible=false;lotteryOverviewVisible=false;renderAll()}
+  function prepareSecondPool(){const selected=new Set(lotteryOrder.map(t=>t.id));return teams.filter(t=>t.firstWeight>0&&!selected.has(t.id)).map(t=>({...t})).sort((a,b)=>b.regularRank-a.regularRank).map((t,i)=>({...t,secondWeight:[40,30,20,10][i],secondLabel:'잔여팀 정규리그 역순 '+(i+1)+'번째'}))}
+  function drawOne(){if(currentPick>8){if(!isLotteryComplete())finishFixed();return}let chosen;if(currentPick<=4){chosen=weightedPick(firstPool,'firstWeight');firstPool=firstPool.filter(t=>t.id!==chosen.id);lotteryOrder.push({...chosen,method:'1차 추첨',probability:chosen.firstWeight+'%'});logs.unshift(`${currentPick}순위: ${chosen.name} · 1차 ${chosen.firstWeight}%`)}else{const pool=prepareSecondPool();chosen=weightedPick(pool,'secondWeight');lotteryOrder.push({...chosen,method:'2차 추첨',probability:chosen.secondWeight+'%'});logs.unshift(`${currentPick}순위: ${chosen.name} · 2차 ${chosen.secondWeight}%`)}currentPick++;if(currentPick===9)finishFixed();renderAll()}
+  function finishFixed(){if(lotteryOrder.length<9){lotteryOrder.push({...teamById('SONO'),method:'고정',probability:'-'});lotteryOrder.push({...teamById('KCC'),method:'고정',probability:'-'});logs.unshift('9순위 고양 소노, 10순위 부산 KCC 고정 배치');currentPick=11;buildDraftSlots()}}
+  function drawAll(){resetLottery();while(currentPick<=8)drawOne();finishFixed();renderAll();toast('순위 추첨 완료')}
+  function buildDraftSlots(){if(!isLotteryComplete())return;const r1=lotteryOrder.map(t=>t.id);const r2=[...r1].reverse();draftSlots=[...r1,...r2].map((teamId,idx)=>({globalPick:idx+1,round:idx<10?1:2,pickInRound:idx<10?idx+1:idx-9,teamId,playerId:null,auto:false}))}
+  function draftedIds(){return new Set(draftSlots.filter(s=>s.playerId).map(s=>s.playerId))}
+  function availablePlayers(){const set=draftedIds();return players.filter(p=>!set.has(p.id))}
+  function nextOpenSlotIndex(){return draftSlots.findIndex(s=>!s.playerId)}
+  function isGuardNeed(team){return team.needTags.some(x=>['가드','핸들러','백업가드','1번','2번','정통 1번','수비형 가드','스코어링 가드'].includes(x))}
+  function bestAutoPlayer(slot){const team=teamById(slot.teamId);const pick=slot.globalPick;const av=availablePlayers();
+    let candidates=av.filter(p=>!(p.minPick&&pick<p.minPick)&&!(p.maxPick&&pick>p.maxPick));
+    if(!candidates.length)candidates=av;
+    let best=null;let bestScore=-Infinity;
+    for(const p of candidates){let score=1000-(p.rank*28);if(p.tier==='Top 4')score+=120;if(p.instant)score+=70;if(team.needTags.includes('최고가용자원')||team.needTags.includes('BPA'))score+=20;const matches=p.tags.filter(t=>team.needTags.includes(t)).length;score+=matches*38;if(team.needTags.includes('전체 포지션'))score+=18;if(p.pos==='G'&&isGuardNeed(team))score+=12;if(p.pos==='F'&&team.needTags.some(t=>['포워드','3번','장신 3번','3&D','수비형 포워드'].includes(t)))score+=12;if(p.pos==='C'&&team.needTags.some(t=>['센터','빅맨'].includes(t)))score+=12;score+=Math.random()*12;if(score>bestScore){bestScore=score;best=p}}
+    return best
+  }
+  function draftPlayer(playerId,isAuto=false){const idx=nextOpenSlotIndex();if(idx<0)return;const p=playerById(playerId);if(!p||draftedIds().has(playerId))return;draftSlots[idx].playerId=playerId;draftSlots[idx].auto=isAuto;renderAll()}
+  function autoPickCurrent(){const idx=nextOpenSlotIndex();if(idx<0)return;const p=bestAutoPlayer(draftSlots[idx]);if(p)draftPlayer(p.id,true)}
+  function autoPickAll(){while(nextOpenSlotIndex()>=0&&availablePlayers().length){const idx=nextOpenSlotIndex();const p=bestAutoPlayer(draftSlots[idx]);if(!p)break;draftPlayer(p.id,true)}toast('자동 지명 완료')}
+  function undoLast(){for(let i=draftSlots.length-1;i>=0;i--){if(draftSlots[i].playerId){draftSlots[i].playerId=null;draftSlots[i].auto=false;break}}renderAll()}
+  function resetDraft(){draftSlots.forEach(s=>{s.playerId=null;s.auto=false});depthVisible=false;renderAll()}
+  function draftedTop4ByTeam(teamId){return draftSlots.filter(s=>s.teamId===teamId).map(s=>playerById(s.playerId)).filter(p=>p&&p.instant)}
+  function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+  function rosterPreviewHtml(team){return `<div class="rosterPreview"><strong>Best 5</strong> ${team.best5.map(esc).join(' · ')}<br><strong>주요 식스맨</strong> ${team.bench.slice(0,7).map(esc).join(' · ')}</div>`}
+  function renderProb(){ $('firstTable').innerHTML=teams.filter(t=>t.firstWeight>0).sort((a,b)=>b.regularRank-a.regularRank).map(t=>`<tr><td>${t.name}</td><td>${t.stage}</td><td>${t.firstWeight}%</td></tr>`).join('') }
+  function renderLottery(){const rows=[];for(let i=0;i<10;i++){const t=lotteryOrder[i];const fixed=i>=8;rows.push(`<div class="pick ${t?'revealed':''} ${fixed?'fixed':''}"><div class="rank">${i+1}</div><div><div class="teamName">${t?t.name:'?'}</div><div class="meta">${t?t.method:''}</div></div><div class="badge ${fixed?'blue':'gold'}">${t?t.probability:'대기'}</div></div>`)}$('lotteryBoard').innerHTML=rows.join('');$('statusText').textContent=isLotteryComplete()?'순위 추첨 완료. Draft!로 이동할 수 있습니다.':(currentPick<=8?`${currentPick}순위 추첨 대기`:'고정 순번 배치 대기');$('goDraftBtn').disabled=!isLotteryComplete();$('toggleLotteryOverviewBtn').disabled=!isLotteryComplete();$('logList').innerHTML=logs.length?logs.map(x=>`<p>${esc(x)}</p>`).join(''):'<p>아직 추첨 로그가 없습니다.</p>';renderLotteryOverview()}
+  function renderLotteryOverview(){const box=$('lotteryOverview');box.classList.toggle('show',lotteryOverviewVisible&&isLotteryComplete());$('lotteryOverviewGrid').innerHTML=lotteryOrder.map((t,i)=>`<div class="overviewItem"><b>${i+1}</b><span>${t.name}</span></div>`).join('')}
+  function renderCurrent(){if(!isLotteryComplete()){$('currentPickBox').innerHTML='<div class="status">순위 추첨을 먼저 완료하세요.</div>';return}const idx=nextOpenSlotIndex();if(idx<0){$('currentPickBox').innerHTML='<div class="pick revealed"><div class="rank">완료</div><div><div class="teamName">모든 지명이 완료되었습니다.</div></div><span class="badge green">DONE</span></div>';return}const s=draftSlots[idx];const t=teamById(s.teamId);$('currentPickBox').innerHTML=`<div class="pick revealed"><div class="rank">${s.round}R</div><div><div class="teamName">${s.pickInRound}순위 · ${t.name}</div>${rosterPreviewHtml(t)}</div><span class="badge gold">${s.globalPick}번</span></div>`}
+  function renderDraftBoard(){if(!draftSlots.length){$('draftBoard').innerHTML='<div class="status">순위 추첨 완료 후 Draft!가 생성됩니다.</div>';return}$('draftBoard').innerHTML=draftSlots.map(s=>{const t=teamById(s.teamId),p=playerById(s.playerId);return `<div class="draftPick ${p?'filled':''}"><div><div class="roundNo">${s.round}R-${s.pickInRound}</div><div class="overallNo">${s.globalPick}번</div></div><div><div class="teamName">${t.name}</div><div class="meta">Best 5 · 주요 식스맨</div></div><div class="selectWrap">${p?`<div class="playerName">${p.name}, ${p.pos}</div><div class="playerMini">${p.school} · ${p.position}${s.auto?' · 자동':''}</div>`:'<div class="meta">미지명</div>'}</div><button class="small ghost" data-clear="${s.globalPick}" ${p?'':'disabled'}>취소</button></div>`}).join('');document.querySelectorAll('[data-clear]').forEach(btn=>btn.addEventListener('click',()=>{const slot=draftSlots.find(s=>s.globalPick==btn.dataset.clear);if(slot){slot.playerId=null;slot.auto=false;renderAll()}}))}
+  function filteredPlayers(){const q=$('searchInput').value.trim().toLowerCase();const tier=$('tierFilter').value;const pos=$('posFilter').value;return players.filter(p=>(!q||[p.name,p.school,p.position,p.note,p.range].join(' ').toLowerCase().includes(q))&&(!tier||p.tier===tier)&&(!pos||p.pos===pos))}
+  function renderPlayerSelect(){const av=availablePlayers();$('playerSelect').innerHTML=av.map(p=>`<option value="${p.id}">${p.name} · ${p.school} · ${p.pos}</option>`).join('');if(av.length&&!selectedPlayerId)selectedPlayerId=av[0].id;if(selectedPlayerId&&av.some(p=>p.id===selectedPlayerId))$('playerSelect').value=selectedPlayerId;else if(av[0]){$('playerSelect').value=av[0].id;selectedPlayerId=av[0].id}}
+  function renderPool(){const drafted=draftedIds();$('playerList').innerHTML=filteredPlayers().map(p=>`<div class="playerCard ${drafted.has(p.id)?'drafted':''}"><div class="playerRank">${p.rank}</div><div><div class="playerName">${p.name}</div><div class="playerMini">${p.school} · ${p.position} · ${p.height}cm</div><div class="tags">${p.tags.slice(0,5).map(t=>`<span class="pill">${t}</span>`).join('')}</div></div><span class="pill">${p.tier}</span></div>`).join('')}
+  function resultLine(slot){const t=teamById(slot.teamId);const p=playerById(slot.playerId);return `${t.name} - ${p?`${p.name}, ${p.pos}`:'미지명'}`}
+  function renderResults(){const r1=draftSlots.filter(s=>s.round===1),r2=draftSlots.filter(s=>s.round===2);$('roundOneResult').innerHTML=r1.map(s=>`<div class="resultRow"><div class="no">${s.pickInRound}</div><div class="txt">${esc(resultLine(s))}</div></div>`).join('')||'<div class="resultRow"><div class="no">-</div><div class="txt">결과 없음</div></div>';$('roundTwoResult').innerHTML=r2.map(s=>`<div class="resultRow"><div class="no">${s.pickInRound}</div><div class="txt">${esc(resultLine(s))}</div></div>`).join('')||'<div class="resultRow"><div class="no">-</div><div class="txt">결과 없음</div></div>';renderDepth()}
+  function renderDepth(){const output=$('depthOutput');output.classList.toggle('show',depthVisible);$('depthGrid').innerHTML=teams.map(t=>{const extras=draftedTop4ByTeam(t.id);const bench=[...t.bench.map(esc),...extras.map(p=>`<span class="draftAdded">${esc(p.name)}, ${esc(p.pos)}<span class="draftBadge">DRAFT</span></span>`)];return `<div class="teamCard"><h3>${t.name}</h3><div class="depthLine"><strong>Best 5</strong><br>${t.best5.map(esc).join(' · ')}</div><div class="depthLine" style="margin-top:8px"><strong>주요 식스맨</strong><br>${bench.join(' · ')}</div></div>`}).join('')}
+  function renderAll(){renderProb();renderLottery();renderCurrent();renderDraftBoard();renderPlayerSelect();renderPool();renderResults();$('draftSelectedBtn').disabled=!isLotteryComplete()||nextOpenSlotIndex()<0||!availablePlayers().length;$('autoPickBtn').disabled=!isLotteryComplete()||nextOpenSlotIndex()<0;$('autoAllBtn').disabled=!isLotteryComplete()||nextOpenSlotIndex()<0;$('undoBtn').disabled=!draftSlots.some(s=>s.playerId)}
+  function draftText(){const lines=['2026 KBL 신인드래프트 결과',''];draftSlots.filter(s=>s.round<=2).forEach(s=>{lines.push(`${s.round}R-${s.pickInRound} ${resultLine(s)}`)});return lines.join('\n')}
+  function copyText(text){$('copyBox').classList.remove('hidden');$('copyBox').value=text;$('copyBox').select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('복사 완료')).catch(()=>toast('텍스트 박스에서 직접 복사하세요'))}else{document.execCommand('copy');toast('복사 완료')}}
+
+  $('lotteryTab').addEventListener('click',()=>setTab('lottery'));
+  $('draftTab').addEventListener('click',()=>{if(!isLotteryComplete())return toast('순위 추첨을 먼저 완료하세요');setTab('draft')});
+  $('resultTab').addEventListener('click',()=>{if(!isLotteryComplete())return toast('순위 추첨을 먼저 완료하세요');setTab('result')});
+  $('drawAllBtn').addEventListener('click',drawAll);$('drawOneBtn').addEventListener('click',drawOne);$('resetLotteryBtn').addEventListener('click',resetLottery);$('goDraftBtn').addEventListener('click',()=>setTab('draft'));$('toggleLotteryOverviewBtn').addEventListener('click',()=>{lotteryOverviewVisible=!lotteryOverviewVisible;renderLotteryOverview()});
+  $('playerSelect').addEventListener('change',e=>selectedPlayerId=e.target.value);$('draftSelectedBtn').addEventListener('click',()=>{const id=$('playerSelect').value;if(id)draftPlayer(id,false)});$('autoPickBtn').addEventListener('click',autoPickCurrent);$('autoAllBtn').addEventListener('click',autoPickAll);$('undoBtn').addEventListener('click',undoLast);$('resetDraftBtn').addEventListener('click',()=>{resetDraft();toast('지명 초기화')});$('goResultBtn').addEventListener('click',()=>setTab('result'));
+  $('searchInput').addEventListener('input',renderPool);$('tierFilter').addEventListener('change',()=>{renderPlayerSelect();renderPool()});$('posFilter').addEventListener('change',()=>{renderPlayerSelect();renderPool()});
+  $('copyDraftBtn').addEventListener('click',()=>copyText(draftText()));$('printBtn').addEventListener('click',()=>window.print());$('toggleDepthBtn').addEventListener('click',()=>{depthVisible=!depthVisible;$('toggleDepthBtn').textContent=depthVisible?'팀별 뎁스 닫기':'팀별 뎁스 보기';renderDepth()});
+  resetLottery();
+})();
+</script>
+</body>
+</html>
